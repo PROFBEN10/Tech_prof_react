@@ -1,0 +1,68 @@
+:root {
+    --bg-nude: #F3E5DC;
+    --text-dark: #1a1a1a;
+    --text-light: #555555;
+    --accent-sand: #D2B48C;
+    --accent-gold: #C2B280;
+    --primary-brown: #5D4037;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.05);
+    --shadow-deep: 0 30px 60px rgba(93, 64, 55, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-nude);
+    /* Subtle noise texture or mesh gradient background */
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(28,100%,74%,0.2) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(38,100%,74%,0.2) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(28,100%,74%,0.2) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(38,100%,74%,0.2) 0px, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+/* Premium Typography */
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent-sand);
+    border-radius: 4px;
+}
+
+/* Utilities */
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary-brown), #8D6E63);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Prof - Admin Dashboard</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- React & Dependencies (CDN) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+    <style>
+        /* 
+    PREMIUM TECH AESTHETIC - ADMIN DASHBOARD (RUBY EDITION)
+*/
+        :root {
+            --bg-dark: #0F172A;
+            /* Slate 900 */
+            --text-white: #F8FAFC;
+            --text-muted: #CBD5E1;
+            --accent-primary: #E11D48;
+            /* Rose 600 */
+            --accent-secondary: #F59E0B;
+            /* Amber 500 */
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding: 2rem;
+            overflow-x: auto;
+            background: radial-gradient(circle at top left, #310b15, transparent 40%),
+                radial-gradient(circle at bottom right, #2c1a06, transparent 40%),
+                #020617;
+        }
+
+        #root {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Glass Panel */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #F43F5E, #FBBF24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--text-white);
+        }
+
+        th,
+        td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .loading-container {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const App = () => {
+            const [data, setData] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [error, setError] = useState(null);
+
+            // Verified Backend URL
+            const GAS_URL = "https://script.google.com/macros/s/AKfycbxwcehJ6x5tTCiE8AUj-82LIQwqlbXnGWBg2_RvS14Qw1XvRe5nxDN8uCMz8Ed74-kIOg/exec";
+
+            useEffect(() => {
+                fetchData();
+            }, []);
+
+            const fetchData = async () => {
+                try {
+                    // Fetch data with action=getUsers
+                    const response = await fetch(`${GAS_URL}?action=getUsers`);
+                    const json = await response.json();
+
+                    if (json.status === "success") {
+                        setData(json.data);
+                    } else {
+                        throw new Error(json.message || "Failed to fetch");
+                    }
+                } catch (err) {
+                    console.error(err);
+                    setError("Failed to load data. Please check your internet connection.");
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const downloadCSV = () => {
+                if (!data.length) return;
+                const ws = XLSX.utils.aoa_to_sheet(data);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "Students");
+                XLSX.writeFile(wb, "Tech_Prof_Students.xlsx");
+            };
+
+            const clearDatabase = async () => {
+                if (!confirm("Are you sure you want to DELETE ALL DATA? This cannot be undone (but a backup will be saved).")) return;
+
+                setLoading(true);
+                try {
+                    const response = await fetch(`${GAS_URL}?action=clearData`);
+                    const json = await response.json();
+                    if (json.status === "success") {
+                        alert("Database cleared & backed up.");
+                        fetchData();
+                    } else {
+                        throw new Error(json.message);
+                    }
+                } catch (err) {
+                    alert("Failed: " + err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const restoreDatabase = async () => {
+                if (!confirm("Restore data from last backup? This will overwrite current data.")) return;
+
+                setLoading(true);
+                try {
+                    const response = await fetch(`${GAS_URL}?action=restoreData`);
+                    const json = await response.json();
+                    if (json.status === "success") {
+                        alert("Data restored successfully!");
+                        fetchData();
+                    } else {
+                        throw new Error(json.message);
+                    }
+                } catch (err) {
+                    alert("Failed to restore: " + err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            return (
+                <div className="glass-panel">
+                    <header>
+                        <div className="logo">Tech Prof Admin</div>
+                        <div style={{ display: 'flex', gap: '10px' }}>
+                            <button onClick={restoreDatabase} className="action-btn" style={{ background: '#3B82F6', boxShadow: '0 4px 15px rgba(59, 130, 246, 0.4)' }}>
+                                Restore DB
+                            </button>
+                            <button onClick={clearDatabase} className="action-btn" style={{ background: '#EF4444', boxShadow: '0 4px 15px rgba(239, 68, 68, 0.4)' }} disabled={!data.length}>
+                                Clear DB
+                            </button>
+                            <button onClick={downloadCSV} className="action-btn" disabled={!data.length}>
+                                Download CSV
+                            </button>
+                        </div>
+                    </header>
+
+                    {loading ? (
+                        <div className="loading-container">
+                            <div className="spinner" style={{ marginBottom: '1rem' }}></div>
+                            <h2>Loading Data...</h2>
+                            <p>Connecting to backend...</p>
+                        </div>
+                    ) : error ? (
+                        <div className="loading-container" style={{ color: '#F87171' }}>
+                            <h2>Error</h2>
+                            <p>{error}</p>
+                            <button onClick={fetchData} style={{ marginTop: '1rem', padding: '8px 16px', background: 'transparent', border: '1px solid #fff', color: '#fff', borderRadius: '8px', cursor: 'pointer' }}>Retry</button>
+                        </div>
+                    ) : (
+                        <div className="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>WhatsApp</th>
+                                        <th>Education</th>
+                                        <th>Interest</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {(() => {
+                                        let displayData = data;
+                                        if (data.length > 0) {
+                                            const firstCell = String(data[0][0]).toLowerCase();
+                                            if (firstCell.includes("timestamp") || firstCell.includes("date") || firstCell.includes("time")) {
+                                                displayData = data.slice(1);
+                                            }
+                                        }
+
+                                        if (displayData.length === 0) {
+                                            return (
+                                                <tr>
+                                                    <td colSpan="6" style={{ textAlign: 'center', padding: '3rem' }}>No records found yet.</td>
+                                                </tr>
+                                            );
+                                        }
+
+                                        return displayData.map((row, index) => (
+                                            <tr key={index}>
+                                                <td>{new Date(row[0]).toLocaleDateString()}</td>
+                                                <td>{row[1]}</td>
+                                                <td>{row[2]}</td>
+                                                <td>{row[3]}</td>
+                                                <td>{row[4]}</td>
+                                                <td><span className="badge">{row[5]}</span></td>
+                                            </tr>
+                                        ));
+                                    })()}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>

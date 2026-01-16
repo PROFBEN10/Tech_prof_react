@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Prof - Premium Academy</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- React & Dependencies (CDN) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+
+    <style>
+        /* 
+    PREMIUM TECH AESTHETIC - DARK MODE (RUBY EDITION)
+*/
+        :root {
+            --bg-dark: #0F172A;
+            /* Slate 900 */
+            --bg-darker: #020617;
+            /* Slate 950 */
+            --text-white: #F8FAFC;
+            --text-muted: #CBD5E1;
+
+            --accent-primary: #E11D48;
+            /* Rose 600 */
+            --accent-secondary: #F59E0B;
+            /* Amber 500 */
+            --accent-glow: rgba(225, 29, 72, 0.5);
+
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(15, 23, 42, 0.6);
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            /* Static animated background base */
+            background: radial-gradient(circle at top left, #310b15, transparent 40%),
+                radial-gradient(circle at bottom right, #2c1a06, transparent 40%),
+                #020617;
+        }
+
+        /* Animated Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-primary);
+            top: -50px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-secondary);
+            bottom: -100px;
+            right: -150px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(30px, 40px) scale(1.1);
+            }
+        }
+
+        #root {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle shine line on top of card */
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            /* Ruby Gradient Text */
+            background: linear-gradient(135deg, #F43F5E, #FBBF24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0;
+            display: inline-block;
+        }
+
+        .headline {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            color: var(--text-white);
+        }
+
+        .sub-headline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* Fields */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        select option {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+        }
+
+        /* Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 1rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #fff;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Success */
+        .success-container {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(34, 197, 94, 0.1);
+            color: #4ade80;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Layout Utilities */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media(max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .glass-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Animated Elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        const { motion, AnimatePresence } = window.Motion;
+
+        // Custom Icons
+        const ChevronIcon = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#94A3B8' }}>
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        );
+
+        const App = () => {
+            const [isSuccess, setIsSuccess] = useState(false);
+
+            return (
+                <AnimatePresence mode="wait">
+                    {!isSuccess ? (
+                        <RegistrationForm key="form" onSuccess={() => setIsSuccess(true)} />
+                    ) : (
+                        <SuccessCard key="success" />
+                    )}
+                </AnimatePresence>
+            );
+        };
+
+        const RegistrationForm = ({ onSuccess }) => {
+            const [loading, setLoading] = useState(false);
+            const [formData, setFormData] = useState({
+                fullname: '', email: '', whatsapp: '', education: '', other_education: '', path: '', other_interest: ''
+            });
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+            };
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setLoading(true);
+
+                const finalInterest = formData.path === 'Other' ? formData.other_interest : formData.path;
+                const finalEducation = formData.education === 'Other' ? formData.other_education : formData.education;
+
+                const payload = {
+                    timestamp: new Date().toISOString(),
+                    name: formData.fullname,
+                    email: formData.email,
+                    whatsapp: formData.whatsapp,
+                    education: finalEducation,
+                    interest: finalInterest
+                };
+
+                // GAS URL
+                // GAS URL
+                const URL = "https://script.google.com/macros/s/AKfycbxwcehJ6x5tTCiE8AUj-82LIQwqlbXnGWBg2_RvS14Qw1XvRe5nxDN8uCMz8Ed74-kIOg/exec";
+
+                try {
+                    await fetch(URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    // Simulate network delay for UX
+                    setTimeout(() => {
+                        setLoading(false);
+                        onSuccess();
+                    }, 1500);
+                } catch (err) {
+                    alert("Submission failed. Please try again.");
+                    setLoading(false);
+                }
+            };
+
+            return (
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.5 }}
+                    className="glass-card"
+                >
+                    <header className="card-header">
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', marginBottom: '1rem' }}>
+                            <img src="logo_new.jpg" alt="Logo" style={{ width: '80px', height: '80px', borderRadius: '16px', objectFit: 'contain', background: '#fff', border: '2px solid var(--accent-primary)', padding: '5px' }} />
+                            <div className="logo" style={{ fontSize: '3.5rem', lineHeight: '1' }}>Tech Prof</div>
+                        </div>
+                        <h1 className="headline" style={{ fontSize: '2.2rem' }}>Future Ready Tech</h1>
+                        <p className="sub-headline">Launch your data career from beginner to advance level</p>
+                    </header>
+
+                    <form onSubmit={handleSubmit}>
+                        <div className="form-group">
+                            <label>Full Name</label>
+                            <input name="fullname" type="text" value={formData.fullname} onChange={handleChange} required placeholder="John Doe" />
+                        </div>
+
+                        <div className="grid-2">
+                            <div className="form-group">
+                                <label>Email</label>
+                                <input name="email" type="email" value={formData.email} onChange={handleChange} required placeholder="john@example.com" />
+                            </div>
+                            <div className="form-group">
+                                <label>WhatsApp</label>
+                                <input name="whatsapp" type="tel" value={formData.whatsapp} onChange={handleChange} required placeholder="+234..." />
+                            </div>
+                        </div>
+
+                        <div className="form-group" style={{ position: 'relative' }}>
+                            <label>Education</label>
+                            <select name="education" value={formData.education} onChange={handleChange} required>
+                                <option value="" disabled>Select Background</option>
+                                <option value="Undergraduate">Undergraduate</option>
+                                <option value="Graduate">Graduate</option>
+                                <option value="Employed">Employed</option>
+                                <option value="NYSC">NYSC</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <ChevronIcon />
+                        </div>
+
+                        <AnimatePresence>
+                            {formData.education === 'Other' && (
+                                <motion.div
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: 'auto', opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    className="form-group"
+                                >
+                                    <label>Specify Education</label>
+                                    <input name="other_education" type="text" value={formData.other_education} onChange={handleChange} required />
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+
+                        <div className="form-group" style={{ position: 'relative' }}>
+                            <label>Select Path</label>
+                            <select name="path" value={formData.path} onChange={handleChange} required>
+                                <option value="" disabled>Choose Interest</option>
+                                <option value="Data Analysis">Data Analysis</option>
+                                <option value="Data Science / Machine Learning">Data Science / Machine Learning</option>
+                            </select>
+                            <ChevronIcon />
+                        </div>
+
+                        <button className="submit-btn" disabled={loading}>
+                            {loading ? <span className="spinner"></span> : "Secure Your Slot"}
+                        </button>
+                    </form>
+                </motion.div>
+            );
+        };
+
+        const SuccessCard = () => (
+            <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="glass-card success-container"
+            >
+                <div className="success-icon">✨</div>
+                <h2 className="headline">You're In!</h2>
+                <p className="sub-headline">Welcome to the future of tech. Your journey starts now.</p>
+
+                <a href="https://chat.whatsapp.com/Bb7YPXGao8wEa7WTbiaHKZ" target="_blank" className="whatsapp-btn">
+                    Join WhatsApp Community
+                </a>
+            </motion.div>
+        );
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>
